@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}aibek.school Talks{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-icon">💬</div>
+        <h1 class="hero-title">aibek.school <sup class="talks-super">Talks</sup></h1>
+        <p class="hero-subtitle">Платформа для общения и обмена идеями</p>
+        
+        {% if current_user.is_authenticated %}
+            <p class="welcome-text">Привет, <strong>{{ current_user.username }}</strong>! Рады видеть тебя снова.</p>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-large">Перейти в личный кабинет</a>
+        {% else %}
+            <p class="hero-description">Присоединяйся к нашему сообществу. Делись мыслями, идеями и общайся с интересными людьми.</p>
+            <div class="btn-group">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Начать общение</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">Войти</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="about-section">
+    <h2 class="section-title">Что такое aibek.school <sup class="talks-super">Talks</sup>?</h2>
+    <p class="section-description">Современная платформа для общения, где каждый может найти свое сообщество и делиться знаниями.</p>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon">🗨️</div>
+        <h3>Общение</h3>
+        <p>Свободное общение с единомышленниками в безопасной среде</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Безопасность</h3>
+        <p>Надежная защита данных и современная система аутентификации</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Сообщество</h3>
+        <p>Развивающееся сообщество активных пользователей</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Идеи</h3>
+        <p>Обмен идеями и опытом с другими участниками</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Развитие</h3>
+        <p>Постоянное развитие и добавление новых возможностей</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🌟</div>
+        <h3>Качество</h3>
+        <p>Высокое качество взаимодействия и пользовательского опыта</p>
+    </div>
+</div>
+
+{% if not current_user.is_authenticated %}
+<div class="cta-section">
+    <h2>Готов присоединиться?</h2>
+    <p>Создай аккаунт и начни общаться прямо сейчас!</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Зарегистрироваться бесплатно</a>
+</div>
+{% endif %}
+{% endblock %}
